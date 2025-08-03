@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Greenaware</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/styles_register.css">
+</head>
+<body style="background-color: #f0f8ff;">
+
+    <!-- Navbar Section -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="/">Greenaware</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register">Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 col-sm-12">
+                <div class="card shadow-lg p-4">
+                    <h3 class="card-title text-center mb-4">Create Your Greenaware Account</h3>
+                    <form action="/register" method="POST">
+                        <div class="form-group">
+                            <label for="username">Email Address:</label>
+                            <input type="email" id="username" name="username" class="form-control" placeholder="Enter your email..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usertitle">Title:</label>
+                            <select id="usertitle" name="usertitle" class="form-control" required>
+                                <option value="Mr">Mr</option>
+                                <option value="Mrs">Mrs</option>
+                                <option value="Ms">Ms</option>
+                                <option value="Dr">Dr</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="userforename">First Name:</label>
+                            <input type="text" id="userforename" name="userforename" class="form-control" placeholder="Enter your first name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usersurname">Last Name:</label>
+                            <input type="text" id="usersurname" name="usersurname" class="form-control" placeholder="Enter your last name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobileNumber">Phone Number:</label>
+                            <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control" placeholder="Enter your phone number..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address:</label>
+                            <textarea id="address" name="address" class="form-control" placeholder="Enter your address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country:</label>
+                            <input type="text" id="country" name="country" class="form-control" placeholder="Enter your country" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userDOB">Date of Birth:</label>
+                            <input type="date" id="userDOB" name="userDOB" class="form-control" value="2009-01-01" min="1910-01-01" max="2010-01-01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userAccounts">Number of Accounts:</label>
+                            <input type="number" id="userAccounts" name="userAccounts" class="form-control" value="1" min="1" max="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" name="category" class="form-control" onchange="toggleFields()" required>
+                                <option value="Support">Support</option>
+                                <option value="Observer">Observer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="accountStatus">Account Status:</label>
+                            <select id="accountStatus" name="accountStatus" class="form-control">
+                                <option value="Active">Active</option>
+                            </select>
+                        </div>
+
+                        <!-- Observer-specific fields -->
+                        <div id="observer-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="accountBalance">Account Balance:</label>
+                                <input type="number" id="accountBalance" name="accountBalance" class="form-control" placeholder="Enter account balance...">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardnumber">Card Number (16 digits):</label>
+                                <input type="text" id="cardnumber" name="cardnumber" class="form-control" placeholder="Enter your card number...">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardType">Credit Card Type:</label>
+                                <select id="cardType" name="cardType" class="form-control">
+                                    <option value="Visa">Visa</option>
+                                    <option value="Mastercard">Mastercard</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV (3 digits):</label>
+                                <input type="password" id="cvv" name="cvv" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="notificationPreference">Notification Preference:</label>
+                                <select id="notificationPreference" name="notificationPreference" class="form-control">
+                                    <option value="Text">Text</option>
+                                    <option value="Email">Email</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-block">Register Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to handle observer fields -->
+    <script>
+        function toggleFields() {
+            const category = document.getElementById('category').value;
+            const observerFields = document.getElementById('observer-fields');
+            observerFields.style.display = category === 'Observer' ? 'block' : 'none';
+        }
+    </script>
+
+    <script src="../../javascript/script_register.js"></script>
+
+</body>
+</html>
